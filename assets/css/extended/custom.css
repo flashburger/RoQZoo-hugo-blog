@@ -1,0 +1,258 @@
+/* ========================================
+   폰트
+======================================== */
+/* 타이틀/서브타이틀 명조체 */
+.logo,
+.logo *,
+.logo a,
+.logo a::before {
+  font-family: "HiraMinProN-W6", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif KR", "Source Han Serif K", serif !important;
+}
+/**/
+
+/* ========================================
+   숨긴 기능들
+======================================== */
+/* 다크모드 버튼, 메뉴, 소개글 숨기기 */
+.logo-switches,
+#menu,
+.home-info,
+.profile {
+    display: none !important;
+}
+
+/* ========================================
+   격자 배경
+======================================== */
+/* 라이트모드 배경 */
+html {
+    background-color: #ffffff !important;
+    background-image:
+        linear-gradient(rgba(221, 221, 221, 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(221, 221, 221, 0.5) 1px, transparent 1px) !important;
+    background-size: 7px 7px !important;
+    background-attachment: fixed !important;
+}
+
+/* 다크모드 배경 */
+body.dark ~ html,
+html:has(body.dark) {
+    background-color: #212121 !important;
+    background-image:
+        linear-gradient(rgba(100, 100, 100, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 100, 100, 0.1) 1px, transparent 1px) !important;
+    background-size: 7px 7px !important;
+    background-attachment: fixed !important;
+}
+
+/* 배경 투명 설정 */
+body,
+.main,
+main {
+    background: transparent !important;
+}
+
+.main,
+main {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* ========================================
+   헤더 영역
+======================================== */
+/* 헤더 레이아웃 */
+.nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 50px 0 5px 0 !important;
+    margin-bottom: 0 !important;
+}
+
+header,
+#header {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* 타이틀 */
+.logo {
+    text-align: center !important;
+    margin-bottom: 15px !important;
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.logo a {
+    font-size: 2.5rem !important;
+    display: inline-block !important;
+    line-height: 1.2 !important;
+    font-weight: 100 !important;
+}
+
+/* 서브타이틀 */
+.logo a::before {
+    content: "생각나는대로써보기";
+    display: block !important;
+    font-size: 1.2rem !important;
+    font-weight: 400 !important;
+    margin-bottom: 5px !important;
+    opacity: 0.7 !important;
+    color: inherit !important;
+}
+
+/* 소셜 아이콘 */
+.social-icons-header {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    margin: 0 0 20px 0 !important;
+}
+
+.social-icons-header a {
+    display: inline-flex !important;
+    align-items: center !important;
+    opacity: 0.8 !important;
+    transition: opacity 0.2s !important;
+}
+
+.social-icons-header a:hover {
+    opacity: 1 !important;
+}
+
+/* ========================================
+   색상 테마
+======================================== */
+/* 라이트모드 - 모든 텍스트 진한 청색 */
+body:not(.dark),
+body:not(.dark) *,
+body:not(.dark) .logo a,
+body:not(.dark) .post-title,
+body:not(.dark) h1,
+body:not(.dark) h2,
+body:not(.dark) h3,
+body:not(.dark) .post-entry .entry-content,
+body:not(.dark) .entry-summary,
+body:not(.dark) p,
+body:not(.dark) a {
+    color: #222f4a !important;
+}
+
+/* 다크모드 - 모든 텍스트 흰색 */
+.dark,
+.dark *,
+.dark .logo a,
+.dark .post-content,
+.dark .post-content p,
+.dark .post-meta {
+    color: #ffffff !important;
+}
+
+/* ========================================
+   메인 페이지 - 포스트 목록
+======================================== */
+/* 포스트 카드 스타일 */
+.post-entry {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.post-entry:hover {
+    background: transparent !important;
+    transform: none !important;
+}
+
+.main > *:first-child,
+.post-entry:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* 포스트 타이틀 */
+.post-entry .entry-header h2,
+.post-title {
+    font-weight: 400 !important;
+    font-size: 1.5rem !important;
+}
+
+/* ========================================
+   포스트 상세 페이지
+======================================== */
+/* 전체 포스트 컨테이너 - 폭 제한 해제 */
+article.post-single {
+    max-width: none !important;
+    padding: 10px !important;
+}
+
+/* Breadcrumb, 헤더, 본문 통합 */
+.breadcrumbs,
+.post-header,
+.post-content {
+    padding: 0 0px !important; /* 두번째 값을 바꾸면 좌우 여백 조정 가능 */
+    max-width: none !important;
+    margin: 0 auto !important;
+}
+
+/* 본문 상단 여백 */
+.post-content {
+    margin-top: 30px !important; /* 제목과 본문 사이의 간격 */
+}
+
+/* 포스트 타이틀 */
+.post-header h1,
+article .post-title {
+    font-weight: 400 !important;
+    font-size: 1.8rem !important;
+}
+
+/* 포스트 본문 스타일 */
+.post-content p {
+    margin-bottom: 1.5em !important;
+    line-height: 1.8 !important;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+    margin-top: 2em !important;
+    margin-bottom: 1em !important;
+}
+
+/* 커버 이미지 숨기기 */
+.post-single .entry-cover {
+    display: none !important;
+}
+
+/* ========================================
+   네비게이션
+======================================== */
+/* 포스트 네비게이션 버튼 투명하게 */
+.paginav,
+.paginav a,
+.pagination,
+.pagination a {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.paginav a:hover,
+.pagination a:hover {
+    background: transparent !important;
+    transform: none !important;
+}
+
+/* ========================================
+   전역 설정
+======================================== */
+
+html {
+    font-size: 20px !important; /* 기본 폰트 크기 (기본값 16px) */
+}
+
+#content {
+    padding-top: 0 !important;
+}

@@ -1,0 +1,63 @@
+# =========================================================================
+# 기본 사이트 설정
+# =========================================================================
+baseURL = 'https://flashburger.github.io/RoQZoo-hugo-blog/'
+languageCode = 'ko-kr'
+title = '日常雜記'
+theme = 'PaperMod'
+copyright = '© 2026 日常雜記'
+
+# =========================================================================
+# PaperMod 테마 파라미터 설정
+# =========================================================================
+[params]
+# 👇 전역 메타 설명을 [params] 블록 안에 추가했습니다.
+author = "RoQZoo"
+Description = "Hugo와 PaperMod를 사용하여 구축된 개인 기술 블로그입니다. 웹 개발 팁, 학습 기록 등을 공유합니다."
+defaultTheme = "auto"
+ShowReadingTime = false
+ShowShareButtons = false
+ShowPostNavLinks = true
+ShowBreadCrumbs = false
+ShowCodeCopyButtons = true
+DateFormat = "2006년 1월 2일"
+
+[params.homeInfoParams]
+Title = "소개글 👋"
+Content = "저자 소개 입니다. 여기에 연락처"
+
+
+
+
+# =========================================================================
+# 메인 메뉴 설정
+# =========================================================================
+[[menu.main]]
+name = "Archive"
+url = "/archives/"
+weight = 10
+
+[[menu.main]]
+name = "Tags"
+url = "/tags/"
+weight = 20
+
+[[menu.main]]
+name = "Search"
+url = "/search/"
+weight = 30
+
+# =========================================================================
+# 소셜 아이콘 설정
+# =========================================================================
+[[params.socialIcons]]
+name = "instagram"
+url = "https://instagram.com/your_username"
+
+[[params.socialIcons]]
+name = "x"
+url = "https://x.com/your_username"
+
+[[params.socialIcons]]
+name = "threads"
+url = "https://threads.net/@your_username"
