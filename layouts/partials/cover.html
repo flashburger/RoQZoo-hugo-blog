@@ -1,0 +1,35 @@
+{{- /*
+  글 목록 썸네일. 순서: cover.image 지정 > 본문의 첫 사진 > 글 폴더의 첫 사진 > 없음.
+  글 상세 페이지의 커버는 원래 숨겨져 있어서 출력하지 않는다.
+*/ -}}
+{{- if not (or .IsSingle .isHidden) }}
+{{- with .cxt }}
+  {{- $src := "" }}
+  {{- with .Params.cover }}{{ $src = .image | default "" }}{{ end }}
+  {{- if not $src }}
+    {{- with findRESubmatch `<img[^>]*\ssrc="?([^"\s>]+)` .Content 1 }}
+      {{- $src = index . 0 1 | htmlUnescape }}
+    {{- end }}
+  {{- end }}
+  {{- $images := .Resources.ByType "image" }}
+  {{- $img := false }}
+  {{- if $src }}
+    {{- $name := path.Base (urls.PathUnescape $src) }}
+    {{- range $images }}{{ if and (not $img) (eq (path.Base .Name) $name) }}{{ $img = . }}{{ end }}{{ end }}
+  {{- end }}
+  {{- $external := findRE `^(https?:)?//` $src }}
+  {{- if and (not $img) (not $external) }}{{ with $images }}{{ $img = index . 0 }}{{ end }}{{ end }}
+  {{- $url := "" }}
+  {{- if $img }}
+    {{- $url = $img.RelPermalink }}
+    {{- if in (slice "jpeg" "png" "webp" "gif" "bmp" "tiff") $img.MediaType.SubType }}
+      {{- $url = (($img.Filter images.AutoOrient).Fill "480x270 Center").RelPermalink }}
+    {{- end }}
+  {{- else if $external }}
+    {{- $url = $src }}
+  {{- end }}
+  {{- with $url }}
+<figure class="entry-cover"><img loading="lazy" src="{{ . }}" width="480" height="270" alt=""></figure>
+  {{- end }}
+{{- end }}
+{{- end -}}

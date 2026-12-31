@@ -178,6 +178,34 @@ body:not(.dark) a {
     font-size: 1.5rem !important;
 }
 
+/* 썸네일 - 글 왼쪽에 작게 (사진 있는 글만) */
+.post-entry:not(.tag-entry):has(> .entry-cover) {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 20px;
+}
+
+.post-entry:not(.tag-entry) > .entry-cover {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+}
+
+.post-entry > .entry-cover img {
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .post-entry:not(.tag-entry):has(> .entry-cover) {
+        grid-template-columns: 105px minmax(0, 1fr);
+        column-gap: 14px;
+    }
+}
+
 /* ========================================
    포스트 상세 페이지
 ======================================== */
